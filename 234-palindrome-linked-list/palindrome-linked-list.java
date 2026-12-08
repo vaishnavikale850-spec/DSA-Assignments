@@ -11,21 +11,35 @@ import java.util.*;
  */
 class Solution {
     public boolean isPalindrome(ListNode head) {
-        Stack st = new Stack();
         ListNode temp = head;
-        while(temp != null){
-            st.push(temp.val);
-            temp = temp.next;
-        } 
-        temp = head;
-        while(temp != null){
-            if((int)st.peek() == temp.val){
-                st.pop();
-                temp = temp.next;
-            }else{
-                return false;
-            }
-        }  
-        return true;
+        ListNode fast = head;
+        ListNode slow = head;
+   
+   // FIND MIDDLE ELEMENT
+
+    while(fast != null && fast.next != null){
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+
+   // REVERSE ELEMENT FORM MIDDLE 
+
+    ListNode pre = null;
+    while(slow != null){
+        ListNode next = slow.next;
+        slow.next = pre;
+        pre = slow;
+        slow = next;
+    }
+
+    while(pre != null){
+        if(temp.val != pre.val){
+            return false;
+        }
+        temp = temp.next;
+        pre = pre.next;
+    }
+   return true;
+
     }
 }
