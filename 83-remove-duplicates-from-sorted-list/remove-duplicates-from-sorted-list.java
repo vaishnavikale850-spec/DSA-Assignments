@@ -18,11 +18,10 @@ class Solution {
         while(front != null){
             if(temp.val == front.val){
                 temp.next = front.next;
-                front = temp.next;
             }else{
                 temp = front;
-                front = front.next;
             }
+            front = front.next;
         }
         return head;
         
